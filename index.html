@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Bloom ❤️</title>
+<style>
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle, #39112f, #100719);
+  color: white;
+  font-family: Georgia, serif;
+}
+.scene { text-align: center; padding: 20px; }
+h1 { color: #ffb4cf; font-size: 32px; }
+.flower { position: relative; width: 180px; height: 230px; margin: 20px auto; }
+.stem {
+  position: absolute; width: 5px; height: 0; background: #50bd70;
+  left: 88px; bottom: 0; border-radius: 10px;
+  animation: grow 3s forwards;
+}
+@keyframes grow { to { height: 145px; } }
+.petals {
+  position: absolute; left: 90px; top: 65px;
+  transform: translate(-50%,-50%) scale(0);
+  animation: bloom 2s 2.5s forwards;
+}
+@keyframes bloom { to { transform: translate(-50%,-50%) scale(1); } }
+.petal {
+  position: absolute; width: 45px; height: 65px;
+  background: linear-gradient(#ff8ab5,#d91862);
+  border-radius: 50% 50% 45% 45%; transform-origin: bottom center;
+}
+.petal:nth-child(1){transform:rotate(0deg) translateY(-18px)}
+.petal:nth-child(2){transform:rotate(72deg) translateY(-18px)}
+.petal:nth-child(3){transform:rotate(144deg) translateY(-18px)}
+.petal:nth-child(4){transform:rotate(216deg) translateY(-18px)}
+.petal:nth-child(5){transform:rotate(288deg) translateY(-18px)}
+.center { position:absolute; width:28px; height:28px; background:#ffd36b; border-radius:50%; left:-14px; top:-14px; }
+.leaf {
+  position:absolute; width:45px; height:22px; background:#50bd70;
+  border-radius:100% 0 100% 0; bottom:65px; left:91px;
+  transform:rotate(-30deg) scale(0); animation: leaf 1s 3s forwards;
+}
+@keyframes leaf { to { transform:rotate(-30deg) scale(1); } }
+p { color:#ffd4e5; font-size:19px; }
+button {
+  padding:13px 25px; border:0; border-radius:25px;
+  background:#ed4d87; color:white; font-size:16px; cursor:pointer;
+}
+button:hover { background:#ff6b9f; }
+.heart { position:fixed; bottom:-30px; animation: float 5s linear forwards; pointer-events:none; }
+@keyframes float { to { transform:translateY(-110vh) rotate(30deg); opacity:0; } }
+@media (max-width: 480px) { h1 { font-size: 27px; } p { font-size: 17px; } }
+</style>
+</head>
+<body>
+<div class="scene">
+  <h1>For Someone Special ❤️</h1>
+  <div class="flower">
+    <div class="stem"></div>
+    <div class="leaf"></div>
+    <div class="petals">
+      <div class="petal"></div><div class="petal"></div><div class="petal"></div>
+      <div class="petal"></div><div class="petal"></div><div class="center"></div>
+    </div>
+  </div>
+  <p>My love, you make my world bloom. 🌹</p>
+  <button type="button" onclick="love()">Click for Love ❤️</button>
+</div>
+<script>
+function love(){
+  for(let i=0;i<25;i++){
+    let h=document.createElement('span');
+    h.className='heart';
+    h.textContent=['❤️','💕','🌹','💗'][Math.floor(Math.random()*4)];
+    h.style.left=Math.random()*100+'vw';
+    h.style.animationDuration=(3+Math.random()*3)+'s';
+    h.style.fontSize=(18+Math.random()*20)+'px';
+    document.body.appendChild(h);
+    setTimeout(()=>h.remove(),6000);
+  }
+}
+setInterval(love,4000);
+</script>
+</body>
+</html>
